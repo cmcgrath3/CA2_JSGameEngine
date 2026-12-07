@@ -24,9 +24,15 @@ class Projectile extends GameObject {
         {
             if(this.getComponent(Physics).isColliding(obj.getComponent(Physics)))
             {
-                if(obj.tag == "player" && this.source.tag != "player")
+                if(obj.tag == "player" && this.source.tag != "player" && input.isKeyDown('KeyF'))
                 {
-                    // Remove the projectile and call the player's hit() function if the source is the enemy
+                    // Remove the projectile and call the player's fire() function if the player blocks an enemy projectile
+                    this.game.removeGameObject(this);
+                    obj.fire();
+                }
+                else if(obj.tag == "player" && this.source.tag != "player"  && !input.isKeyDown('KeyF'))
+                {
+                    // Remove the projectile and call the player's hit() function if the source is the enemy and the player is not blocking
                     this.game.removeGameObject(this);
                     obj.hit();
                 }
