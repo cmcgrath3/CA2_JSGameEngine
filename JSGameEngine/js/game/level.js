@@ -3,6 +3,7 @@ import Confiner from "../engine/confiner.js";
 import Player from "./player.js";
 import Platform from "./platform.js";
 import Enemy from "./enemy.js";
+import JumpPad from "./jumpPad.js";
 import {Images} from "../engine/resources.js";
 
 class Level extends Game 
@@ -38,6 +39,17 @@ class Level extends Game
         {
             this.addGameObject(e);
         }
+
+        // Add jump pads
+        let jumps = [
+            new JumpPad(550, canvasHeight-120, 40, 40, 'green')
+        ];
+
+        for(const j of jumps)
+        {
+            this.addGameObject(j);
+        }
+
 
         // Add player
         this.addGameObject(this.player);

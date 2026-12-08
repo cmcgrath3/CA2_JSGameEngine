@@ -22,25 +22,34 @@ class Player extends GameObject
         this.speed = 150;
         this.isOnPlatform = false;
         this.isJumping = false;
+
+        // Default jump force
         this.jumpForce = 300;
+
+        // Check if player is on the jump pad
+        this.onJumpPad = false;
+
         this.jumpTime = 1;
         this.jumpTimer = 0;
-
-        this.dashTime = 1;
-        this.dashTimer = 0;
 
         this.coolDownTimer = 0.5;
         this.coolDownValue = 0.5;
     }
 
-    startJump()
+    // Takes an argument for the force of the jump to allow varying heights
+    startJump(force)
     {
         if(this.isOnPlatform)
         {
             this.isJumping = true;
             this.jumpTimer = this.jumpTime;
-            this.getComponent(Physics).velocity.y = -this.jumpForce;
+            this.getComponent(Physics).velocity.y = -force;
             this.isOnPlatform = false;
+        }
+        else if(this.onJumpPad)
+        {
+            this.getComponent(Physics).velocity.y = -force;
+            this.onJumpPad = false;
         }
     }
 
@@ -96,7 +105,7 @@ class Player extends GameObject
         // Jump
         if(input.isKeyDown('Space') && this.isOnPlatform)
         {
-            this.startJump();
+            this.startJump(this.jumpForce);
         }
         if(this.isJumping)
         {
@@ -123,6 +132,24 @@ class Player extends GameObject
                     this.y = p.y - this.renderer.height;
 
                     this.isOnPlatform = true;
+                }
+            }
+        }
+
+        // Detect collision with Jump Pad
+        let jumps = this.game.gameObjects.filter((obj) => obj.tag === "jumpPad");
+        for(const j of jumps) 
+        {
+            if(physics.isColliding(j.getComponent(Physics)))
+            {
+                this.y = j.y - this.renderer.height;
+                this.onJumpPad = true;
+
+                // Player jumps automatically whenever they collide with the jump pad
+                while(this.onJumpPad == true)
+                {
+                    // startJump() takes a higher force value as an argument to increase the height of the jump
+                    this.startJump(500);
                 }
             }
         }
