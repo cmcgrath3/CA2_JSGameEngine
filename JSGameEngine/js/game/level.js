@@ -4,6 +4,7 @@ import Player from "./player.js";
 import Platform from "./platform.js";
 import Enemy from "./enemy.js";
 import JumpPad from "./jumpPad.js";
+import MovingPlatform from "./movingPlatform.js";
 import {Images} from "../engine/resources.js";
 
 class Level extends Game 
@@ -20,9 +21,12 @@ class Level extends Game
 
         // Add platforms
         let platforms = [
-            new Platform(0, canvasHeight-80, 200, 30, 'black', Images.tile),
-            new Platform(400, canvasHeight-80, 200, 30, 'black', Images.tile),
-            new Platform(650, canvasHeight-200, 300, 30, 'black', Images.tile),
+            new Platform(0, canvasHeight-30, 200, 30, 'black', Images.tile), 
+            new Platform(400, canvasHeight-30, 200, 30, 'black', Images.tile),
+            new Platform(850, canvasHeight-400, 250, 30, 'black', Images.tile),
+            new Platform(980, canvasHeight-200, 300, 30, 'black', Images.tile),
+            new Platform(0, canvasHeight-500, 600, 30, 'black', Images.tile),
+            new MovingPlatform(1350, canvasHeight-350, 300, 30, 'black', Images.tile, 50)
         ];
 
         for(const p of platforms)
@@ -32,7 +36,7 @@ class Level extends Game
 
         // Add enemies
         let enemies = [
-            new Enemy(750, canvasHeight-200, 64, 64, 'red', Images.enemy, 100)
+            new Enemy(990, canvasHeight-200, 64, 64, 'red', Images.enemy, 100)
         ];
 
         for(const e of enemies)
@@ -42,14 +46,13 @@ class Level extends Game
 
         // Add jump pads
         let jumps = [
-            new JumpPad(550, canvasHeight-120, 40, 40, 'green')
+            new JumpPad(550, canvasHeight-70, 40, 40, 'green'),
         ];
 
         for(const j of jumps)
         {
             this.addGameObject(j);
         }
-
 
         // Add player
         this.addGameObject(this.player);

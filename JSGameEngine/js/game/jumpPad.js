@@ -11,7 +11,6 @@ class JumpPad extends GameObject {
         this.addComponent(new Renderer(colour, w, h));
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:0}));
     }
-
 }
 
 export default JumpPad
