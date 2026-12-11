@@ -22,8 +22,9 @@ class Level extends Game
 
         // Add platforms
         let platforms = [
-            new Platform(0, canvasHeight-30, 200, 30, 'black', Images.tile), 
-            new Platform(400, canvasHeight-30, 200, 30, 'black', Images.tile),
+            new Platform(0, canvasHeight-30, 1000, 30, 'black', Images.tile), 
+            new Platform(1200, canvasHeight-30, 2300, 30, 'black', Images.tile),
+
             new Platform(750, canvasHeight-400, 250, 30, 'black', Images.tile),
             new Platform(980, canvasHeight-200, 300, 30, 'black', Images.tile),
             new Platform(0, canvasHeight-450, 500, 30, 'black', Images.tile),
@@ -57,7 +58,7 @@ class Level extends Game
 
         // Add collectibles
         let collectibles = [
-            new Collectible(70, canvasHeight-650, 30, 30, 'yellow')
+            new Collectible(70, canvasHeight-520, 30, 30, 'yellow')
         ];
 
         for(const c of collectibles)

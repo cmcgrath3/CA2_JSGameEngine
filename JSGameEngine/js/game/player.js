@@ -145,6 +145,25 @@ class Player extends GameObject
             }
         }
 
+        // Detect collision with Moving Platform 
+        let mPlatforms = this.game.gameObjects.filter((obj) => obj.tag === "mPlatform");
+        for(const p of mPlatforms)
+        {
+            if(!this.isJumping)
+            {
+                if(physics.isColliding(p.getComponent(Physics)))
+                {
+                    // Set the player's velocity to match the velocity of the moving platform
+                    physics.velocity.y = p.getComponent(Physics).velocity.y;
+                    
+                    // Set the player's y position to overlap with the y position of the platform
+                    this.y = p.y - this.renderer.height+1;
+
+                    this.isOnPlatform = true;
+                }
+            }
+        }
+
         // Detect collision with Jump Pad
         let jumps = this.game.gameObjects.filter((obj) => obj.tag === "jumpPad");
         for(const j of jumps) 

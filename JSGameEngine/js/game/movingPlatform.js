@@ -7,11 +7,11 @@ class MovingPlatform extends GameObject
     constructor(x, y, w, h, colour, img, moveLimit)
     {
         super(x, y);
-        this.tag = "platform";
+        this.tag = "mPlatform";
 
         this.renderer = new HorizontalTileRenderer(colour, w, h, img);
         this.addComponent(this.renderer);
-        this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}));
+        this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:200}));
         
         this.moveLimit = moveLimit;
         this.amountMoved = 0;
@@ -23,7 +23,7 @@ class MovingPlatform extends GameObject
 
         if(this.amountMoved < this.moveLimit)
         {
-            this.amountMoved += Math.abs(physics.velocity.y) * 0.001;
+            this.amountMoved += Math.abs(physics.velocity.y) * deltaTime;
         }
         else 
         {
