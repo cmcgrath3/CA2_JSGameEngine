@@ -3,6 +3,7 @@ import Renderer from "../engine/renderer.js";
 import Physics from "../engine/physics.js";
 import Input from "../engine/input.js";
 import Projectile from "./projectile.js";
+import ParticleSystem from "../engine/particleSystem.js";
 import {Images} from "../engine/resources.js";
 
 class Player extends GameObject 
@@ -34,6 +35,8 @@ class Player extends GameObject
 
         this.coolDownTimer = 0.5;
         this.coolDownValue = 0.5;
+
+        this.score = 0;
     }
 
     // Takes an argument for the force of the jump to allow varying heights
@@ -79,6 +82,12 @@ class Player extends GameObject
     hit() 
     {
         this.game.removeGameObject(this);
+    }
+
+    emitParticles(collectible)
+    {
+        const particleSystem = new ParticleSystem(collectible.x, collectible.y, 'yellow', 20, 1, 0.5);
+        this.game.addGameObject(particleSystem);
     }
 
     update(deltaTime)
@@ -161,6 +170,17 @@ class Player extends GameObject
             if(physics.isColliding(e.getComponent(Physics)))
             {
                 this.game.removeGameObject(this);
+            }
+        }
+
+        let collectibles = this.game.gameObjects.filter((obj) => obj.tag === "collectible");
+        for(const c of collectibles)
+        {
+            if(physics.isColliding(c.getComponent(Physics)))
+            {
+                this.score += 10;
+                this.emitParticles(c);
+                this.game.removeGameObject(c);
             }
         }
 

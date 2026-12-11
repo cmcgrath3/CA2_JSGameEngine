@@ -5,6 +5,7 @@ import Platform from "./platform.js";
 import Enemy from "./enemy.js";
 import JumpPad from "./jumpPad.js";
 import MovingPlatform from "./movingPlatform.js";
+import Collectible from "./collectible.js";
 import {Images} from "../engine/resources.js";
 
 class Level extends Game 
@@ -23,9 +24,9 @@ class Level extends Game
         let platforms = [
             new Platform(0, canvasHeight-30, 200, 30, 'black', Images.tile), 
             new Platform(400, canvasHeight-30, 200, 30, 'black', Images.tile),
-            new Platform(850, canvasHeight-400, 250, 30, 'black', Images.tile),
+            new Platform(750, canvasHeight-400, 250, 30, 'black', Images.tile),
             new Platform(980, canvasHeight-200, 300, 30, 'black', Images.tile),
-            new Platform(0, canvasHeight-500, 600, 30, 'black', Images.tile),
+            new Platform(0, canvasHeight-450, 500, 30, 'black', Images.tile),
             new MovingPlatform(1350, canvasHeight-350, 300, 30, 'black', Images.tile, 50)
         ];
 
@@ -52,6 +53,16 @@ class Level extends Game
         for(const j of jumps)
         {
             this.addGameObject(j);
+        }
+
+        // Add collectibles
+        let collectibles = [
+            new Collectible(70, canvasHeight-650, 30, 30, 'yellow')
+        ];
+
+        for(const c of collectibles)
+        {
+            this.addGameObject(c);
         }
 
         // Add player
