@@ -10,7 +10,9 @@ class Collectible extends GameObject
         this.tag = "collectible";
 
         this.addComponent(new Renderer(colour, w, h));
-        this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}));
+
+        // Use velocity instead of gravity so the collectible does not keep going downwards
+        this.addComponent(new Physics({x:0, y:30}, {x:0, y:0}, {x:0, y:0}));
 
         this.directionTime = 1;
         this.elapsedTime = 0;
