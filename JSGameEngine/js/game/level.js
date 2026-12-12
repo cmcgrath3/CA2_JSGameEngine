@@ -21,17 +21,23 @@ class Level extends Game
 
         this.player = new Player(100, canvasHeight-60, Images.player);
         this.camera.target = this.player;
-        this.camera.confiner = new Confiner(0, 0, 2000, canvasHeight);
+        this.camera.confiner = new Confiner(0, 0, 5000, canvasHeight);
 
         // Add platforms
         let platforms = [
-            new Platform(0, canvasHeight-30, 1000, 30, 'black', Images.tile), 
-            new Platform(1200, canvasHeight-30, 2300, 30, 'black', Images.tile),
+            // Floor
+            new Platform(0, canvasHeight-30, 990, 30, 'black', Images.tile), 
+            new Platform(200, canvasHeight-30, 500, 30, 'black', Images.tile),
+            new Platform(1600, canvasHeight-30, 400, 30, 'black', Images.tile),
 
-            new Platform(750, canvasHeight-400, 250, 30, 'black', Images.tile),
-            new Platform(980, canvasHeight-200, 300, 30, 'black', Images.tile),
-            new Platform(0, canvasHeight-450, 500, 30, 'black', Images.tile),
-            new MovingPlatform(1350, canvasHeight-350, 300, 30, 'black', Images.tile, 50)
+            // Middle
+            new Platform(450, canvasHeight-180, 300, 30, 'black', Images.tile),
+            new Platform(980, canvasHeight-180, 400, 30, 'black', Images.tile),
+            new Platform(3200, canvasHeight-180, 400, 30, 'black', Images.tile),
+
+            // Top 
+            new MovingPlatform(1400, canvasHeight-450, 300, 30, 'black', Images.tile, 150),
+            new Platform(2800, canvasHeight-340, 300, 30, 'black', Images.tile),
         ];
 
         for(const p of platforms)
@@ -41,7 +47,7 @@ class Level extends Game
 
         // Add enemies
         let enemies = [
-            new Enemy(990, canvasHeight-200, 64, 64, 'red', Images.enemy, 100)
+            new Enemy(1100, canvasHeight-180, 64, 64, 'red', Images.enemy, 100)
         ];
 
         for(const e of enemies)
@@ -53,7 +59,8 @@ class Level extends Game
 
         // Add jump pads
         let jumps = [
-            new JumpPad(550, canvasHeight-70, 40, 40, 'green'),
+            new JumpPad(2200, canvasHeight-60, 40, 40, 'green'),
+            new JumpPad(2500, canvasHeight-180, 40, 40, 'green')
         ];
 
         for(const j of jumps)
@@ -63,7 +70,10 @@ class Level extends Game
 
         // Add collectibles
         let collectibles = [
-            new Collectible(70, canvasHeight-520, 30, 30, 'yellow')
+            new Collectible(550, canvasHeight-280, 32, 32, 'yellow', Images.collectible),
+            new Collectible(1300, canvasHeight-280, 32, 32, 'yellow', Images.collectible),
+            new Collectible(1500, canvasHeight-500, 32, 32, 'yellow', Images.collectible),
+            new Collectible(1580, canvasHeight-500, 32, 32, 'yellow', Images.collectible),
         ];
 
         for(const c of collectibles)

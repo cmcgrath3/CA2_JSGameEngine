@@ -4,12 +4,12 @@ import Physics from "../engine/physics.js";
 
 class Collectible extends GameObject
 {
-    constructor(x, y, w, h, colour)
+    constructor(x, y, w, h, colour, img)
     {
         super(x, y);
         this.tag = "collectible";
 
-        this.addComponent(new Renderer(colour, w, h));
+        this.addComponent(new Renderer(colour, w, h, img));
 
         // Use velocity instead of gravity so the collectible does not keep going downwards
         this.addComponent(new Physics({x:0, y:30}, {x:0, y:0}, {x:0, y:0}));

@@ -11,7 +11,7 @@ class MovingPlatform extends GameObject
 
         this.renderer = new HorizontalTileRenderer(colour, w, h, img);
         this.addComponent(this.renderer);
-        this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:200}));
+        this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:100}));
         
         this.moveLimit = moveLimit;
         this.amountMoved = 0;

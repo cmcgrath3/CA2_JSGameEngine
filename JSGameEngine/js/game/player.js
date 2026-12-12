@@ -4,6 +4,7 @@ import Physics from "../engine/physics.js";
 import Input from "../engine/input.js";
 import Projectile from "./projectile.js";
 import ParticleSystem from "../engine/particleSystem.js";
+import Collectible from "./collectible.js";
 import {Images} from "../engine/resources.js";
 
 class Player extends GameObject 
@@ -213,7 +214,7 @@ class Player extends GameObject
         {
             if(physics.isColliding(e.getComponent(Physics)))
             {
-                this.game.removeGameObject(this);
+                this.die();
             }
         }
 
