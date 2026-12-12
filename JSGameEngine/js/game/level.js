@@ -6,6 +6,7 @@ import Enemy from "./enemy.js";
 import JumpPad from "./jumpPad.js";
 import MovingPlatform from "./movingPlatform.js";
 import Collectible from "./collectible.js";
+import Checkpoint from "./checkpoint.js";
 import HealthBar from "./healthBar.js";
 import Button from "./button.js";
 import PlayerUI from "./playerUI.js";
@@ -77,6 +78,16 @@ class Level extends Game
         ];
 
         for(const c of collectibles)
+        {
+            this.addGameObject(c);
+        }
+
+        // Add checkpoints
+        let checkpoints = [
+            new Checkpoint(100, canvasHeight-80, 50, 50, 'lightblue')
+        ];
+
+        for(const c of checkpoints)
         {
             this.addGameObject(c);
         }

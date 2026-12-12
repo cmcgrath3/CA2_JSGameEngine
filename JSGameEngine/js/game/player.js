@@ -39,9 +39,13 @@ class Player extends GameObject
         this.coolDownValue = 0.5;
 
         this.score = 0;
+        this.collected = 0;
 
         this.health = 100;
         this.healthBar = null;
+        this.lastPos = {x:this.x, y:this.y};
+
+        this.lastCheckpoint;
     }
 
     // Takes an argument for the force of the jump to allow varying heights
@@ -106,8 +110,22 @@ class Player extends GameObject
 
     die()
     {
+        // Last position of player on death
+        this.lastPos.x = this.x;
+        this.lastPos.y = this.y;
+
+        // Reset player to last checkpoint
+        this.x = this.lastCheckpoint.x;
+        this.y = this.lastCheckpoint.y;
+
         this.health = 100;
         this.updateHealthBar(this.health);
+
+        // Drop collected items at point of death
+        for(let i = 0; i <= this.collected; i++)
+        {
+            this.game.addGameObject(new Collectible(this.lastPos.x, this.lastPos.y, 32, 32, 'yellow', Images.collectible));
+        }
     }
 
     emitParticles(collectible)
@@ -218,17 +236,29 @@ class Player extends GameObject
             }
         }
 
+        // Collectibles
         let collectibles = this.game.gameObjects.filter((obj) => obj.tag === "collectible");
         for(const c of collectibles)
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
                 this.score += 10;
+                this.collected++;
                 this.emitParticles(c);
                 this.game.removeGameObject(c);
             }
         }
 
+        // Checkpoints
+        let checkpoints = this.game.gameObjects.filter((obj) => obj.tag === "checkpoint");
+        for(const c of checkpoints)
+        {
+            if(physics.isColliding(c.getComponent(Physics)))
+            {
+                this.lastCheckpoint = {x:c.x, y:c.y-this.getComponent(Renderer).height};
+            }
+        }
+        
         this.coolDownTimer += deltaTime;
 
         super.update(deltaTime);
