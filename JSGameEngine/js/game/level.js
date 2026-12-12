@@ -7,6 +7,8 @@ import JumpPad from "./jumpPad.js";
 import MovingPlatform from "./movingPlatform.js";
 import Collectible from "./collectible.js";
 import HealthBar from "./healthBar.js";
+import Button from "./button.js";
+import PlayerUI from "./playerUI.js";
 import {Images} from "../engine/resources.js";
 
 class Level extends Game 
@@ -74,6 +76,10 @@ class Level extends Game
         this.addGameObject(playerHealthBar);
         this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);
+        
+        // Add UI containing score
+        this.playerUI = new PlayerUI(this.canvas.width-150, 10);
+        this.addGameObject(this.playerUI);
     }
 }
 

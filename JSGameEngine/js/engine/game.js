@@ -48,8 +48,12 @@ class Game {
 
   // The main game loop, which is called once per frame
   gameLoop(currentFrameTime) {
-    // Calculate the time passed since the last frame.
-    this.deltaTime = (currentFrameTime - this.lastFrameTime) / 1000;
+    // Calculate the time passed since the last frame - only calculate if the last frame was not the first one, otherwise movement breaks when creating a new Level
+    if(this.lastFrameTime != 0)
+    {
+      this.deltaTime = (currentFrameTime - this.lastFrameTime) / 1000;
+    }
+
     // Update the last frame time.
     this.lastFrameTime = currentFrameTime;
 
