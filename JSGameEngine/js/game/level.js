@@ -6,6 +6,7 @@ import Enemy from "./enemy.js";
 import JumpPad from "./jumpPad.js";
 import MovingPlatform from "./movingPlatform.js";
 import Collectible from "./collectible.js";
+import HealthBar from "./healthBar.js";
 import {Images} from "../engine/resources.js";
 
 class Level extends Game 
@@ -44,6 +45,8 @@ class Level extends Game
         for(const e of enemies)
         {
             this.addGameObject(e);
+            e.healthBar = new HealthBar(0, -20, 60, 10, e.health, e, 'red');
+            this.addGameObject(e.healthBar);
         }
 
         // Add jump pads
@@ -67,6 +70,9 @@ class Level extends Game
         }
 
         // Add player
+        let playerHealthBar = new HealthBar(10, 10, 250, 20, 100, this.camera, 'yellow');
+        this.addGameObject(playerHealthBar);
+        this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);
     }
 }

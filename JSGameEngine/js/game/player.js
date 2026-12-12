@@ -33,10 +33,14 @@ class Player extends GameObject
         this.jumpTime = 1;
         this.jumpTimer = 0;
 
+        // Attack cooldown
         this.coolDownTimer = 0.5;
         this.coolDownValue = 0.5;
 
         this.score = 0;
+
+        this.health = 100;
+        this.healthBar = null;
     }
 
     // Takes an argument for the force of the jump to allow varying heights
@@ -79,9 +83,30 @@ class Player extends GameObject
         }
     }
 
+    setHealthBar(hb)
+    {
+        this.healthBar = hb;
+    }
+
+    updateHealthBar(newValue)
+    {
+        this.healthBar.setCurrentHealth(newValue);
+    }
+
     hit() 
     {
-        this.game.removeGameObject(this);
+        this.health -= 10;
+        this.updateHealthBar(this.health);
+        if(this.health <= 0)
+        {
+            this.die();
+        }
+    }
+
+    die()
+    {
+        this.health = 100;
+        this.updateHealthBar(this.health);
     }
 
     emitParticles(collectible)

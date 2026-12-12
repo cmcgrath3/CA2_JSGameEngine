@@ -21,6 +21,9 @@ class Enemy extends GameObject {
 
         this.coolDownTime=0.5;
         this.coolDownElapsed=0;
+
+        this.health = 10;
+        this.healthBar = null;
     }
 
     // Fire projectile
@@ -40,7 +43,13 @@ class Enemy extends GameObject {
 
     hit()
     {
-        this.game.removeGameObject(this);
+        this.health -= 5;
+        this.healthBar.setCurrentHealth(this.health);
+        if(this.health <= 0)
+        {
+            this.game.removeGameObject(this);
+            this.game.removeGameObject(this.healthBar);
+        }
     }
 
     update(deltaTime) 
