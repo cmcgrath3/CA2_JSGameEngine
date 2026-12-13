@@ -1,4 +1,4 @@
-// Source: jsGameEngine folder on Moodle
+// Source for all Engine Code: jsGameEngine folder on Moodle
 
 // Import the Component and Renderer classes
 import Component from './component.js';

@@ -22,10 +22,12 @@ class MovingPlatform extends GameObject
 
         if(this.amountMoved < this.moveLimit)
         {
+            // Add the velocity multiplied by the deltaTime to amountMoved
             this.amountMoved += Math.abs(physics.velocity.y) * deltaTime;
         }
         else 
         {
+            // Swap directions if amount moved is greater than moveLimit
             physics.velocity.y *= -1;
             this.amountMoved = 0;
         }

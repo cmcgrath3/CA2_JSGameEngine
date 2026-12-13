@@ -12,7 +12,7 @@ import {player_idle, player_walk} from "./animations.js";
 
 class Player extends GameObject 
 {
-    constructor(x, y, img)
+    constructor(x, y, img, gl)
     {
         super(x, y);
         this.tag = "player";
@@ -35,7 +35,7 @@ class Player extends GameObject
         this.addComponent(new Input());
 
         this.direction = 1;
-        this.speed = 150;
+        this.speed = 200;
         this.isOnPlatform = false;
         this.isJumping = false;
 
@@ -62,7 +62,10 @@ class Player extends GameObject
         this.lastCheckpoint;
 
         this.hasPowerUp = false;
-        this.timesHit = 0;
+        this.hitCounter = 0;
+
+        this.groundLevel = gl;
+        this.gameOver = false;
     }
 
     // Takes an argument for the force of the jump to allow varying heights
@@ -114,7 +117,7 @@ class Player extends GameObject
     {
         this.healthBar.setCurrentHealth(newValue);
 
-        // Change colour of health bar when health drops below half of maximum health
+        // New Feature: Change colour of health bar when health drops below half of maximum health
         if(this.healthBar.currentHealth <= this.healthBar.maxHealth/2)
         {
             this.healthBar.colour = "yellow";
@@ -149,7 +152,7 @@ class Player extends GameObject
         this.health = 100;
         this.updateHealthBar(this.health);
 
-        // Drop collected items at point of death
+        // New Feature: Drop collected items at point of death
         for(let i = 0; i < this.collected; i++)
         {
             this.game.addGameObject(new Collectible(this.lastPos.x+(i*10), this.lastPos.y, 32, 32, 'yellow', Images.collectible, "coin"));
@@ -222,7 +225,7 @@ class Player extends GameObject
             }
         }
 
-        // Detect collision with Moving Platform 
+        // New Feature: Detect collision with Moving Platform 
         let mPlatforms = this.game.gameObjects.filter((obj) => obj.tag === "mPlatform");
         for(const p of mPlatforms)
         {
@@ -241,7 +244,7 @@ class Player extends GameObject
             }
         }
 
-        // Detect collision with Jump Pad
+        // New Feature: Detect collision with Jump Pad
         let jumps = this.game.gameObjects.filter((obj) => obj.tag === "jumpPad");
         for(const j of jumps) 
         {
@@ -267,13 +270,10 @@ class Player extends GameObject
             {
                 if(this.hasPowerUp)
                 {
-                    while(this.timesHit < 3)
-                    {
-                        this.timesHit++;
-                    }
-                    this.hasPowerUp = false;
+                    // Increase number of times hit
+                    this.hitCounter++;
                 }
-                if(!this.hasPowerUp)
+                else if(!this.hasPowerUp)
                 {
                     this.die();
                 }
@@ -308,13 +308,30 @@ class Player extends GameObject
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
-                this.lastCheckpoint = {x:c.x, y:c.y-this.getComponent(Renderer).height};
+                if(c.type === "checkpoint")
+                {
+                    this.lastCheckpoint = {x:c.x, y:c.y-this.getComponent(Renderer).height};
+                }
+                else if(c.type === "end")
+                {
+                    this.gameOver = true;
+                }
             }
         }
         
         this.coolDownTimer += deltaTime;
 
         super.update(deltaTime);
+
+        if(this.hitCounter >= 3)
+        {
+            this.hasPowerUp = false;
+        }
+
+        if(this.y > this.groundLevel)
+        {
+            this.die();
+        }
     }
 }
 

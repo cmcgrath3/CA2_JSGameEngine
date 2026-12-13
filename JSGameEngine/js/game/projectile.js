@@ -28,13 +28,19 @@ class Projectile extends GameObject {
                 if(obj.tag == "player" && this.source.tag != "player")
                 {
                     // Check if the player is blocking or if they have a power up
-                    if(input.isKeyDown('KeyF') || obj.hasPowerUp)
+                    if(input.isKeyDown('KeyF'))
                     {
                         // Remove the projectile and call the player's fire() function
                         this.game.removeGameObject(this);
                         obj.fire(Images.enemyProjectile);
                     }
-                    else 
+                    else if(obj.hasPowerUp)
+                    {
+                        this.game.removeGameObject(this);
+                        obj.fire(Images.enemyProjectile);
+                        obj.hitCounter++;
+                    }
+                    else
                     {
                         // Remove the projectile and call the player's hit() function if the source is the enemy and the player is not blocking
                         this.game.removeGameObject(this);

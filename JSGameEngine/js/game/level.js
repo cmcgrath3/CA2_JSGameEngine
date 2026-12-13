@@ -20,7 +20,7 @@ class Level extends Game
 
         let canvasHeight = this.canvas.height;
 
-        this.player = new Player(100, canvasHeight-60, Images.player);
+        this.player = new Player(100, canvasHeight-60, Images.player, canvasHeight);
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, 0, 5000, canvasHeight);
 
@@ -28,7 +28,7 @@ class Level extends Game
         let platforms = [
             // Floor
             new Platform(0, canvasHeight-30, 990, 30, 'black', Images.snowTile), 
-            new Platform(1100, canvasHeight-30, 500, 30, 'black', Images.snowTile),
+            new Platform(1300, canvasHeight-30, 500, 30, 'black', Images.snowTile),
             new Platform(1600, canvasHeight-30, 400, 30, 'black', Images.snowTile),
 
             // Middle
@@ -37,8 +37,12 @@ class Level extends Game
             new Platform(3200, canvasHeight-180, 400, 30, 'black', Images.snowTile),
 
             // Top 
-            new MovingPlatform(1400, canvasHeight-440, 300, 30, 'black', Images.snowTile, 150),
-            new Platform(2800, canvasHeight-340, 300, 30, 'black', Images.snowTile),
+            new MovingPlatform(1400, canvasHeight-430, 300, 30, 'black', Images.snowTile, 150),
+            new Platform(2800, canvasHeight-340, 400, 30, 'black', Images.snowTile),
+            new MovingPlatform(3800, canvasHeight-340, 200, 30, 'black', Images.snowTile, 150),
+            new MovingPlatform(4200, canvasHeight-500, 200, 30, 'black', Images.snowTile, 150),
+
+            new Platform(4500, canvasHeight-400, 500, 30, 'black', Images.snowTile),
         ];
 
         for(const p of platforms)
@@ -51,8 +55,7 @@ class Level extends Game
             new Enemy(350, canvasHeight-30, 64, 64, 'red', Images.enemy, 100),
             new Enemy(1100, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
             new Enemy(1600, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
-            new Enemy(3400, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
-
+            new Enemy(3400, canvasHeight-180, 64, 64, 'red', Images.enemy, 100)
         ];
 
         for(const e of enemies)
@@ -64,8 +67,8 @@ class Level extends Game
 
         // Add jump pads
         let jumps = [
-            new JumpPad(2200, canvasHeight-60, 40, 40, 'green'),
-            new JumpPad(2500, canvasHeight-180, 40, 40, 'green')
+            new JumpPad(2200, canvasHeight-60, 60, 35, 'white', Images.jump),
+            new JumpPad(2500, canvasHeight-180, 60, 35, 'white', Images.jump)
         ];
 
         for(const j of jumps)
@@ -79,7 +82,9 @@ class Level extends Game
             new Collectible(1300, canvasHeight-270, 32, 32, 'yellow', Images.collectible, "coin"),
             new Collectible(1500, canvasHeight-490, 32, 32, 'yellow', Images.collectible, "coin"),
             new Collectible(1580, canvasHeight-490, 32, 32, 'yellow', Images.collectible, "coin"),
-            new Collectible(3300, canvasHeight-270, 32, 32, 'yellow', Images.playerProjectile, "powerup"),
+            new Collectible(2900, canvasHeight-470, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(3100, canvasHeight-470, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(3300, canvasHeight-270, 32, 32, 'yellow', Images.powerup, "powerup"),
             new Collectible(2300, canvasHeight-400, 32, 32, 'yellow', Images.collectible, "coin"),
         ];
 
@@ -90,7 +95,8 @@ class Level extends Game
 
         // Add checkpoints
         let checkpoints = [
-            new Checkpoint(100, canvasHeight-80, 50, 50, 'lightblue')
+            new Checkpoint(100, canvasHeight-80, 50, 50, 'skyblue', "checkpoint"),
+            new Checkpoint(4800, canvasHeight-450, 50, 50, 'skyblue', "end")
         ];
 
         for(const c of checkpoints)

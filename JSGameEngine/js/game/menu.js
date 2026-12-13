@@ -6,7 +6,7 @@ class Menu extends Game
     constructor(canvasId) 
     {
         super(canvasId);
-        let start = new Button(this.canvas.width/2, 100, 100, 40, 'green', "Start");
+        let start = new Button(this.canvas.width/2, this.canvas.height/2, 100, 40, 'navy', "Start");
         this.addGameObject(start);
         this.camera.target = start;
     }

@@ -29,7 +29,6 @@ class Enemy extends GameObject {
     // Fire projectile
     fire(xDiff)
     {
-        console.log("fire");
         this.coolDownElapsed = this.coolDownTime;
         if(xDiff < 0 && this.direction == 1)
         {

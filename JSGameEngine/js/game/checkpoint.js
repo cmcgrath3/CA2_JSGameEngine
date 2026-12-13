@@ -4,12 +4,13 @@ import Physics from "../engine/physics.js";
 
 class Checkpoint extends GameObject 
 {
-    constructor(x, y, w, h, colour)
+    constructor(x, y, w, h, colour, type)
     {
         super(x, y);
         this.addComponent(new Renderer(colour, w, h));
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:0}));
         this.tag = "checkpoint";
+        this.type = type;
     }
 }
 
