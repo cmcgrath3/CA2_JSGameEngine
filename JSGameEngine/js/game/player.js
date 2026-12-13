@@ -1,11 +1,14 @@
 import GameObject from "../engine/gameobject.js";
 import Renderer from "../engine/renderer.js";
+import Animator from "../engine/Animator.js";
+import Animation from "../engine/Animation.js";
 import Physics from "../engine/physics.js";
 import Input from "../engine/input.js";
 import Projectile from "./projectile.js";
 import ParticleSystem from "../engine/particleSystem.js";
 import Collectible from "./collectible.js";
 import {Images} from "../engine/resources.js";
+import {player_idle, player_walk} from "./animations.js";
 
 class Player extends GameObject 
 {
@@ -14,8 +17,19 @@ class Player extends GameObject
         super(x, y);
         this.tag = "player";
 
-        this.renderer = new Renderer('blue', 67, 62, img,);
-        this.addComponent(this.renderer);
+        // this.renderer = new Renderer('blue', 67, 62, img,);
+        // this.addComponent(this.renderer);
+
+        // Animations
+        this.animator = new Animator('blue', 67, 62);
+        this.addComponent(this.animator);
+
+        let idle = new Animation('blue', 67, 63, player_idle, 5);
+        let walk = new Animation('blue', 67, 63, player_walk, 4);
+        this.animator.addAnimation("idle", idle);
+        this.animator.addAnimation("walk", walk);
+        this.animator.setAnimation("idle");
+        this.renderer = this.animator;
 
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}));
         this.addComponent(new Input());
@@ -144,15 +158,18 @@ class Player extends GameObject
         {
             physics.velocity.x = -this.speed;
             this.direction = -1;
+            this.animator.setAnimation("walk");
         }
         else if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyA') )
         {
             physics.velocity.x = this.speed;
             this.direction = 1;
+            this.animator.setAnimation("walk");
         }
         else
         {
             physics.velocity.x = 0;
+            this.animator.setAnimation("idle");
         }
 
         // Jump
