@@ -8,7 +8,6 @@ class MovingPlatform extends GameObject
     {
         super(x, y);
         this.tag = "mPlatform";
-
         this.renderer = new HorizontalTileRenderer(colour, w, h, img);
         this.addComponent(this.renderer);
         this.addComponent(new Physics({x:0, y:0}, {x:0, y:0}, {x:0, y:100}));

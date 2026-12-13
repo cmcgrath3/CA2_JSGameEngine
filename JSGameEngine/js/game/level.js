@@ -27,18 +27,18 @@ class Level extends Game
         // Add platforms
         let platforms = [
             // Floor
-            new Platform(0, canvasHeight-30, 990, 30, 'black', Images.tile), 
-            new Platform(200, canvasHeight-30, 500, 30, 'black', Images.tile),
-            new Platform(1600, canvasHeight-30, 400, 30, 'black', Images.tile),
+            new Platform(0, canvasHeight-30, 990, 30, 'black', Images.snowTile), 
+            new Platform(1100, canvasHeight-30, 500, 30, 'black', Images.snowTile),
+            new Platform(1600, canvasHeight-30, 400, 30, 'black', Images.snowTile),
 
             // Middle
-            new Platform(450, canvasHeight-180, 300, 30, 'black', Images.tile),
-            new Platform(980, canvasHeight-180, 400, 30, 'black', Images.tile),
-            new Platform(3200, canvasHeight-180, 400, 30, 'black', Images.tile),
+            new Platform(450, canvasHeight-180, 300, 30, 'black', Images.snowTile),
+            new Platform(980, canvasHeight-180, 400, 30, 'black', Images.snowTile),
+            new Platform(3200, canvasHeight-180, 400, 30, 'black', Images.snowTile),
 
             // Top 
-            new MovingPlatform(1400, canvasHeight-450, 300, 30, 'black', Images.tile, 150),
-            new Platform(2800, canvasHeight-340, 300, 30, 'black', Images.tile),
+            new MovingPlatform(1400, canvasHeight-440, 300, 30, 'black', Images.snowTile, 150),
+            new Platform(2800, canvasHeight-340, 300, 30, 'black', Images.snowTile),
         ];
 
         for(const p of platforms)
@@ -48,7 +48,11 @@ class Level extends Game
 
         // Add enemies
         let enemies = [
-            new Enemy(1100, canvasHeight-180, 64, 64, 'red', Images.enemy, 100)
+            new Enemy(350, canvasHeight-30, 64, 64, 'red', Images.enemy, 100),
+            new Enemy(1100, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
+            new Enemy(1600, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
+            new Enemy(3400, canvasHeight-180, 64, 64, 'red', Images.enemy, 100),
+
         ];
 
         for(const e of enemies)
@@ -71,10 +75,12 @@ class Level extends Game
 
         // Add collectibles
         let collectibles = [
-            new Collectible(550, canvasHeight-280, 32, 32, 'yellow', Images.collectible),
-            new Collectible(1300, canvasHeight-280, 32, 32, 'yellow', Images.collectible),
-            new Collectible(1500, canvasHeight-500, 32, 32, 'yellow', Images.collectible),
-            new Collectible(1580, canvasHeight-500, 32, 32, 'yellow', Images.collectible),
+            new Collectible(550, canvasHeight-270, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(1300, canvasHeight-270, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(1500, canvasHeight-490, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(1580, canvasHeight-490, 32, 32, 'yellow', Images.collectible, "coin"),
+            new Collectible(3300, canvasHeight-270, 32, 32, 'yellow', Images.playerProjectile, "powerup"),
+            new Collectible(2300, canvasHeight-400, 32, 32, 'yellow', Images.collectible, "coin"),
         ];
 
         for(const c of collectibles)

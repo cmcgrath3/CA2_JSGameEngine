@@ -87,7 +87,7 @@ class Enemy extends GameObject {
         let distanceToPlayer = Math.sqrt(xDiff*xDiff + yDiff*yDiff);
          if(distanceToPlayer < this.radius)
         {
-            console.log(distanceToPlayer + ", " +this.coolDownElapsed);
+            //console.log(distanceToPlayer + ", " +this.coolDownElapsed);
             
             if(this.coolDownElapsed <= 0)
             {

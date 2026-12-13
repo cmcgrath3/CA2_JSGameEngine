@@ -60,6 +60,9 @@ class Player extends GameObject
         this.lastPos = {x:this.x, y:this.y};
 
         this.lastCheckpoint;
+
+        this.hasPowerUp = false;
+        this.timesHit = 0;
     }
 
     // Takes an argument for the force of the jump to allow varying heights
@@ -132,13 +135,14 @@ class Player extends GameObject
         this.x = this.lastCheckpoint.x;
         this.y = this.lastCheckpoint.y;
 
+        this.score = 0;
         this.health = 100;
         this.updateHealthBar(this.health);
 
         // Drop collected items at point of death
         for(let i = 0; i <= this.collected; i++)
         {
-            this.game.addGameObject(new Collectible(this.lastPos.x, this.lastPos.y, 32, 32, 'yellow', Images.collectible));
+            this.game.addGameObject(new Collectible(this.lastPos.x, this.lastPos.y, 32, 32, 'yellow', Images.collectible, "coin"));
         }
     }
 
@@ -251,9 +255,13 @@ class Player extends GameObject
             {
                 if(this.hasPowerUp)
                 {
-                    
+                    while(this.timesHit < 3)
+                    {
+                        this.timesHit++;
+                    }
+                    this.hasPowerUp = false;
                 }
-                else
+                if(!this.hasPowerUp)
                 {
                     this.die();
                 }
@@ -266,10 +274,19 @@ class Player extends GameObject
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
-                this.score += 10;
-                this.collected++;
-                this.emitParticles(c);
-                this.game.removeGameObject(c);
+                if(c.type === "coin")
+                {
+                    this.score += 10;
+                    this.collected++;
+                    this.emitParticles(c);
+                    this.game.removeGameObject(c);
+                }
+                else if(c.type === "powerup")
+                {
+                    this.hasPowerUp = true;
+                    this.emitParticles(c);
+                    this.game.removeGameObject(c);
+                }
             }
         }
 

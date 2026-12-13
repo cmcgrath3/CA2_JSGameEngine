@@ -4,10 +4,11 @@ import Physics from "../engine/physics.js";
 
 class Collectible extends GameObject
 {
-    constructor(x, y, w, h, colour, img)
+    constructor(x, y, w, h, colour, img, type)
     {
         super(x, y);
         this.tag = "collectible";
+        this.type = type;
 
         this.addComponent(new Renderer(colour, w, h, img));
 

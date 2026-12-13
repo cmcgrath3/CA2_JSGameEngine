@@ -25,17 +25,21 @@ class Projectile extends GameObject {
         {
             if(this.getComponent(Physics).isColliding(obj.getComponent(Physics)))
             {
-                if(obj.tag == "player" && this.source.tag != "player" && input.isKeyDown('KeyF'))
+                if(obj.tag == "player" && this.source.tag != "player")
                 {
-                    // Remove the projectile and call the player's fire() function if the player blocks an enemy projectile
-                    this.game.removeGameObject(this);
-                    obj.fire(Images.enemyProjectile);
-                }
-                else if(obj.tag == "player" && this.source.tag != "player"  && !input.isKeyDown('KeyF'))
-                {
-                    // Remove the projectile and call the player's hit() function if the source is the enemy and the player is not blocking
-                    this.game.removeGameObject(this);
-                    obj.hit();
+                    // Check if the player is blocking or if they have a power up
+                    if(input.isKeyDown('KeyF') || obj.hasPowerUp)
+                    {
+                        // Remove the projectile and call the player's fire() function
+                        this.game.removeGameObject(this);
+                        obj.fire(Images.enemyProjectile);
+                    }
+                    else 
+                    {
+                        // Remove the projectile and call the player's hit() function if the source is the enemy and the player is not blocking
+                        this.game.removeGameObject(this);
+                        obj.hit();
+                    }
                 }
                 else if(this.source.tag == "player" && obj.tag == "enemy")
                 {
