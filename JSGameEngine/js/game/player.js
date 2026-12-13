@@ -150,10 +150,12 @@ class Player extends GameObject
         this.updateHealthBar(this.health);
 
         // Drop collected items at point of death
-        for(let i = 0; i <= this.collected; i++)
+        for(let i = 0; i < this.collected; i++)
         {
-            this.game.addGameObject(new Collectible(this.lastPos.x, this.lastPos.y, 32, 32, 'yellow', Images.collectible, "coin"));
+            this.game.addGameObject(new Collectible(this.lastPos.x+(i*10), this.lastPos.y, 32, 32, 'yellow', Images.collectible, "coin"));
         }
+
+        this.collected = 0;
     }
 
     emitParticles(collectible)
