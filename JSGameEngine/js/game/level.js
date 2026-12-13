@@ -99,7 +99,7 @@ class Level extends Game
         }
 
         // Add player
-        let playerHealthBar = new HealthBar(10, 10, 250, 20, 100, this.camera, 'yellow');
+        let playerHealthBar = new HealthBar(10, 10, 250, 20, 100, this.camera, 'green');
         this.addGameObject(playerHealthBar);
         this.player.setHealthBar(playerHealthBar);
         this.addGameObject(this.player);

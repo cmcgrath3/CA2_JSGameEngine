@@ -113,6 +113,16 @@ class Player extends GameObject
     updateHealthBar(newValue)
     {
         this.healthBar.setCurrentHealth(newValue);
+
+        // Change colour of health bar when health drops below half of maximum health
+        if(this.healthBar.currentHealth <= this.healthBar.maxHealth/2)
+        {
+            this.healthBar.colour = "yellow";
+        }
+        else
+        {
+            this.healthBar.colour = "green";
+        }
     }
 
     hit() 
