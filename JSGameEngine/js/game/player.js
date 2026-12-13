@@ -168,13 +168,13 @@ class Player extends GameObject
         const input = this.getComponent(Input);
 
         // Movement
-        if(input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyD') )
+        if(input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA') )
         {
             physics.velocity.x = -this.speed;
             this.direction = -1;
             this.animator.setAnimation("walk");
         }
-        else if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyA') )
+        else if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD') )
         {
             physics.velocity.x = this.speed;
             this.direction = 1;
