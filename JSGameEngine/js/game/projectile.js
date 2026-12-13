@@ -8,7 +8,7 @@ class Projectile extends GameObject {
     {
         super(x, y);
         this.addComponent(new Physics(velocity, {x:0, y:0}, {x:0, y:0}));
-        this.addComponent(new Renderer("green", 20, 10, img));
+        this.addComponent(new Renderer("green", 20, 20, img));
         this.addComponent(new Input());
         this.source = src;
     }

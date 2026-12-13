@@ -84,7 +84,7 @@ class Player extends GameObject
             let renderer = this.getComponent(Renderer);
 
             // Add a new projectile
-            this.game.addGameObject(new Projectile(this.x + renderer.width/2, this.y + renderer.height/2, {x:150*this.direction, y:0}, Images.projectile, this));
+            this.game.addGameObject(new Projectile(this.x + renderer.width/2, this.y + renderer.height/2, {x:150*this.direction, y:0}, Images.playerProjectile, this));
         }
     }
 

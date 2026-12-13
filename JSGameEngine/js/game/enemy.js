@@ -33,11 +33,11 @@ class Enemy extends GameObject {
         this.coolDownElapsed = this.coolDownTime;
         if(xDiff < 0 && this.direction == 1)
         {
-            this.game.addGameObject(new Projectile(this.x, this.y, {x:-150, y: 0}, Images.projectile, this))
+            this.game.addGameObject(new Projectile(this.x, this.y, {x:-150, y: 0}, Images.enemyProjectile, this))
         }
         else if(this.direction == -1)
         {
-            this.game.addGameObject(new Projectile(this.x, this.y, {x:150, y: 0}, Images.projectile, this))
+            this.game.addGameObject(new Projectile(this.x, this.y, {x:150, y: 0}, Images.enemyProjectile, this))
         }
     }
 
