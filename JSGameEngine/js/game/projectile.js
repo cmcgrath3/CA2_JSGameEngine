@@ -2,6 +2,7 @@ import GameObject from "../engine/gameobject.js";
 import Physics from "../engine/physics.js";
 import Renderer from "../engine/renderer.js";
 import Input from "../engine/input.js";
+import {Images} from "../engine/resources.js";
 
 class Projectile extends GameObject {
     constructor(x, y, velocity, img, src)
@@ -28,7 +29,7 @@ class Projectile extends GameObject {
                 {
                     // Remove the projectile and call the player's fire() function if the player blocks an enemy projectile
                     this.game.removeGameObject(this);
-                    obj.fire();
+                    obj.fire(Images.enemyProjectile);
                 }
                 else if(obj.tag == "player" && this.source.tag != "player"  && !input.isKeyDown('KeyF'))
                 {

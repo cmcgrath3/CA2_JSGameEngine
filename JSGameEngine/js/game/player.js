@@ -90,7 +90,7 @@ class Player extends GameObject
         }
     }
 
-    fire()
+    fire(projectile)
     {
         if(this.coolDownTimer > this.coolDownValue)
         {
@@ -98,7 +98,7 @@ class Player extends GameObject
             let renderer = this.getComponent(Renderer);
 
             // Add a new projectile
-            this.game.addGameObject(new Projectile(this.x + renderer.width/2, this.y + renderer.height/2, {x:150*this.direction, y:0}, Images.playerProjectile, this));
+            this.game.addGameObject(new Projectile(this.x + renderer.width/2, this.y + renderer.height/2, {x:150*this.direction, y:0}, projectile, this));
         }
     }
 
@@ -185,7 +185,7 @@ class Player extends GameObject
         // Fire Projectile
         if(input.isKeyDown('Enter'))
         {
-            this.fire();
+            this.fire(Images.playerProjectile);
         }
         
         // Detect collision with Platform
@@ -249,7 +249,14 @@ class Player extends GameObject
         {
             if(physics.isColliding(e.getComponent(Physics)))
             {
-                this.die();
+                if(this.hasPowerUp)
+                {
+                    
+                }
+                else
+                {
+                    this.die();
+                }
             }
         }
 
